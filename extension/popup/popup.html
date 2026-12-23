@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IG Unfollower Tracer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo-mark">IG</div>
+          <div>
+            <h1>Unfollower Tracer</h1>
+            <p class="subtitle">Read-only · Tanpa password</p>
+          </div>
+        </div>
+        <span id="statusBadge" class="badge badge-idle">Siap</span>
+      </header>
+
+      <div class="body-wrap">
+        <!-- Not on Instagram View -->
+        <section id="notIgView" class="panel hidden">
+          <p class="notice-text">
+            Buka <strong>instagram.com</strong> di tab aktif dalam keadaan sudah login untuk memulai scan.
+          </p>
+          <button id="openIgBtn" class="btn btn-primary full">Buka Instagram</button>
+        </section>
+
+        <!-- Main Scanner View -->
+        <main id="mainView" class="stack hidden">
+          <section class="panel account-row">
+            <div class="avatar-mark" id="accountInitial">@</div>
+            <div class="account-text">
+              <div class="account-name" id="accountUsername">@...</div>
+              <div class="account-meta" id="accountCounts">Mendeteksi sesi...</div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="section-label">Mode Kecepatan</div>
+            <div class="mode-grid">
+              <button type="button" class="mode-btn active" data-mode="safe">
+                <strong>Safe</strong>
+                <span>3–6 dtk/batch · Paling aman</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="normal">
+                <strong>Normal</strong>
+                <span>2–4 dtk/batch · Lebih cepat</span>
+              </button>
+            </div>
+            <p class="eta-text" id="etaText">Estimasi waktu: menghitung...</p>
+          </section>
+
+          <!-- Progress Section -->
+          <section id="progressCard" class="panel hidden">
+            <div class="progress-header">
+              <span id="progressPhase">Mengambil followers...</span>
+              <span id="progressCount" class="mono">0 akun</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <p id="cooldownNotice" class="cooldown-notice hidden"></p>
+          </section>
+
+          <!-- Error / Warning Banner -->
+          <section id="errorBanner" class="banner-error hidden"></section>
+
+          <!-- Controls -->
+          <section class="actions">
+            <button id="startBtn" class="btn btn-primary full">Mulai Scan</button>
+            <div id="runningControls" class="btn-row hidden">
+              <button id="pauseBtn" class="btn btn-secondary">Pause</button>
+              <button id="stopBtn" class="btn btn-danger">Stop</button>
+            </div>
+            <div id="pausedControls" class="btn-row hidden">
+              <button id="resumeBtn" class="btn btn-primary">Lanjutkan</button>
+              <button id="resetBtn" class="btn btn-danger">Reset</button>
+            </div>
+          </section>
+
+          <!-- Quick Summary -->
+          <section id="summaryCard" class="panel summary-panel hidden">
+            <div class="summary-head">Ringkasan Snapshot</div>
+            <div class="ledger-strip">
+              <div class="ledger-cell">
+                <div class="stat-val val-danger" id="statNotFollback">0</div>
+                <div class="stat-lbl">Tak Follback</div>
+              </div>
+              <div class="ledger-cell">
+                <div class="stat-val val-warn" id="statFans">0</div>
+                <div class="stat-lbl">Fans</div>
+              </div>
+              <div class="ledger-cell">
+                <div class="stat-val val-ok" id="statMutuals">0</div>
+                <div class="stat-lbl">Mutuals</div>
+              </div>
+            </div>
+            <div class="summary-actions btn-row">
+              <button id="downloadBtn" class="btn btn-secondary">Download JSON</button>
+              <button id="dashboardBtn" class="btn btn-primary">Buka Dashboard</button>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="footer">
+        100% lokal di browser Anda · Tanpa server
+      </footer>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
