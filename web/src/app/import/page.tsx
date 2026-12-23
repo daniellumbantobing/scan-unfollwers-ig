@@ -18,6 +18,8 @@ import {
 
 const CHECKOUT_URL =
   process.env.NEXT_PUBLIC_CHECKOUT_URL || "https://mayar.id";
+const PRO_PRICE_LABEL =
+  process.env.NEXT_PUBLIC_PRO_PRICE_LABEL || "Rp 5.000";
 
 export default function ImportPage() {
   const router = useRouter();
@@ -221,7 +223,7 @@ export default function ImportPage() {
               </p>
               <p className="text-xs text-[#52504B] leading-relaxed">
                 Dapatkan paket <strong>Chrome Extension (.zip) + License Key Lifetime Pro</strong>{" "}
-                (sekali bayar) lewat Mayar untuk scan 1-klik paling akurat tanpa akun nonaktif dan tanpa menunggu export Meta.
+                hanya <strong>{PRO_PRICE_LABEL}</strong> (sekali bayar) lewat Mayar untuk scan 1-klik paling akurat tanpa akun nonaktif dan tanpa menunggu export Meta.
               </p>
             </div>
             <ul className="text-xs text-[#52504B] space-y-1">
@@ -235,7 +237,7 @@ export default function ImportPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#C81E3A] hover:bg-[#A6162E] text-white text-xs font-semibold transition-colors"
               >
-                Dapatkan Extension (.zip) di Mayar
+                Dapatkan Extension (.zip) — {PRO_PRICE_LABEL}
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <button

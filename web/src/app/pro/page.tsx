@@ -21,6 +21,8 @@ import {
 
 const CHECKOUT_URL =
   process.env.NEXT_PUBLIC_CHECKOUT_URL || "https://mayar.id";
+const PRO_PRICE_LABEL =
+  process.env.NEXT_PUBLIC_PRO_PRICE_LABEL || "Rp 5.000";
 const DONATE_URL = process.env.NEXT_PUBLIC_DONATE_URL || "";
 
 const COMPARISON_ROWS = [
@@ -189,7 +191,7 @@ export default function ProPage() {
         <div className="px-6 py-4 border-b border-[#E2DDD5] bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-semibold text-base text-[#141413]">
-              Paket Lifetime Pro + Chrome Extension (.zip) — Sekali Bayar
+              Paket Lifetime Pro + Chrome Extension (.zip) — {PRO_PRICE_LABEL} (Sekali Bayar)
             </h2>
             <p className="text-xs text-[#52504B] mt-0.5">
               Setelah bayar di Mayar, Anda langsung menerima file installer Chrome Extension (.zip), panduan install 30 detik, dan 1 License Key permanen.
@@ -202,7 +204,7 @@ export default function ProPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#C81E3A] hover:bg-[#A6162E] text-white text-xs font-semibold transition-colors shrink-0"
             >
-              Beli di Mayar (Dapat .zip + Key)
+              Beli {PRO_PRICE_LABEL} di Mayar
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
