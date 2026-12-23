@@ -8,12 +8,16 @@ import {
   AlertCircle,
   Chrome,
   RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 import { saveSnapshot } from "@/lib/db";
 import {
   parseInstagramExportZip,
   validateSnapshotJson,
 } from "@/lib/ig-zip-parser";
+
+const CHECKOUT_URL =
+  process.env.NEXT_PUBLIC_CHECKOUT_URL || "https://mayar.id";
 
 export default function ImportPage() {
   const router = useRouter();
@@ -192,21 +196,59 @@ export default function ImportPage() {
           </span>
         </div>
 
-        <p className="text-xs text-[#52504B] leading-relaxed max-w-[65ch]">
-          Setelah selesai scan di tab <strong>instagram.com</strong> melalui
-          Chrome Extension, klik tombol <strong>Buka Dashboard</strong> di popup
-          extension atau tarik data terakhir lewat tombol di bawah.
-        </p>
-
-        <button
-          type="button"
-          onClick={requestFromExtension}
-          disabled={!extensionReady}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C81E3A] hover:bg-[#A6162E] text-white text-xs font-semibold cursor-pointer disabled:opacity-40 transition-colors"
-        >
-          <RefreshCw className="w-3.5 h-3.5" />
-          Tarik Snapshot Terakhir
-        </button>
+        {extensionReady ? (
+          <>
+            <p className="text-xs text-[#52504B] leading-relaxed max-w-[65ch]">
+              Chrome Extension terdeteksi aktif. Setelah selesai scan di tab{" "}
+              <strong>instagram.com</strong>, klik tombol{" "}
+              <strong>Buka Dashboard</strong> di popup extension atau tarik data
+              terakhir lewat tombol di bawah.
+            </p>
+            <button
+              type="button"
+              onClick={requestFromExtension}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C81E3A] hover:bg-[#A6162E] text-white text-xs font-semibold cursor-pointer transition-colors"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              Tarik Snapshot Terakhir
+            </button>
+          </>
+        ) : (
+          <div className="rounded-md border border-[#E2DDD5] bg-[#FAF9F6] p-4 space-y-3">
+            <div className="space-y-1">
+              <p className="text-xs font-semibold text-[#141413]">
+                Belum memasang Chrome Extension?
+              </p>
+              <p className="text-xs text-[#52504B] leading-relaxed">
+                Dapatkan paket <strong>Chrome Extension (.zip) + License Key Lifetime Pro</strong>{" "}
+                (sekali bayar) lewat Mayar untuk scan 1-klik paling akurat tanpa akun nonaktif dan tanpa menunggu export Meta.
+              </p>
+            </div>
+            <ul className="text-xs text-[#52504B] space-y-1">
+              <li>1. File installer <code>ig-unfollower-tracer-extension.zip</code> + panduan pasang 30 detik.</li>
+              <li>2. License Key unik permanen untuk buka Riwayat Diff Unfollowers, Ganti Username &amp; Export CSV.</li>
+            </ul>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={CHECKOUT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#C81E3A] hover:bg-[#A6162E] text-white text-xs font-semibold transition-colors"
+              >
+                Dapatkan Extension (.zip) di Mayar
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <button
+                type="button"
+                onClick={requestFromExtension}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-white hover:bg-[#EFECE6] border border-[#D4CEC3] text-xs font-medium text-[#52504B] cursor-pointer transition-colors"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                Sudah Pasang? Cek Ulang
+              </button>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Upload File (.zip / .json) */}
