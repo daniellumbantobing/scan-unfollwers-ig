@@ -158,9 +158,11 @@ export default function ProPage() {
                 {submitting ? "Memeriksa..." : "Aktifkan Pro"}
               </button>
             </div>
-            <p className="text-[11.5px] text-[#6E6B65]">
-              Mode uji lokal: gunakan kode <code className="font-mono-data text-[#141413]">IGTR-DEMO-PRO-2026</code> untuk mencoba seluruh fitur Pro.
-            </p>
+            {process.env.NODE_ENV !== "production" && (
+              <p className="text-[11.5px] text-[#6E6B65]">
+                Mode uji lokal: gunakan kode <code className="font-mono-data text-[#141413]">IGTR-DEMO-PRO-2026</code> untuk mencoba seluruh fitur Pro.
+              </p>
+            )}
           </form>
         )}
 

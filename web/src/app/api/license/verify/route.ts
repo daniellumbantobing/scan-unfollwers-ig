@@ -95,8 +95,11 @@ export async function POST(request: Request) {
       .map((k) => k.trim().toUpperCase())
       .filter(Boolean);
 
-    // Built-in demo key for local development or when ALLOW_DEMO_PRO_KEY is not disabled
-    const allowDemoKey = process.env.ALLOW_DEMO_PRO_KEY !== "false";
+    // Built-in demo key is ONLY active in local dev unless explicitly enabled via env
+    const allowDemoKey =
+      process.env.ALLOW_DEMO_PRO_KEY === "true" ||
+      (process.env.NODE_ENV !== "production" &&
+        process.env.ALLOW_DEMO_PRO_KEY !== "false");
     if (
       configuredKeys.includes(normalizedKey) ||
       (allowDemoKey && normalizedKey === "IGTR-DEMO-PRO-2026")
